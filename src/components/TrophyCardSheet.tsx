@@ -79,7 +79,7 @@ export function TrophyCardButton({ photo, place, hunter }: { photo: Photo | Comm
     } catch (e) { setErr(e instanceof Error ? e.message : 'Could not build the card.'); }
     finally { setBusy(false); }
   }
-  const fileName = `basecamp-trophy-${photo.id}.png`;
+  const fileName = `last30-trophy-${photo.id}.png`;
   return (
     <>
       <button className="btn small" onClick={build}>Trophy card</button>
@@ -93,7 +93,7 @@ export function TrophyCardButton({ photo, place, hunter }: { photo: Photo | Comm
             {dataUrl && (
               <div className="row" style={{ marginTop: 10 }}>
                 <button className="btn primary grow" onClick={() => downloadPng(dataUrl, fileName)}>Download card</button>
-                <button className="btn grow" onClick={async () => { const ok = await sharePng(dataUrl, fileName, 'Basecamp trophy card'); setShared(ok); if (!ok) setErr('Sharing is not available on this device — use Download card instead.'); }}>Share card</button>
+                <button className="btn grow" onClick={async () => { const ok = await sharePng(dataUrl, fileName, 'Last30 trophy card'); setShared(ok); if (!ok) setErr('Sharing is not available on this device — use Download card instead.'); }}>Share card</button>
                 <button className="btn" onClick={() => setOpen(false)}>Close</button>
               </div>
             )}

@@ -3,7 +3,7 @@
 // Trophy card: whole photo uncropped over its own blurred darkened backdrop,
 // near-black green ground, vignette, double frame, big display-type animal
 // title, hunter/date/camp below, comment as a quote beside an orange rule,
-// gradient-orange Basecamp branding, "Hunt together. Share the story." band.
+// gradient-orange Last30 branding, "Hunt together. Share the story." band.
 
 export interface TrophyCardInput {
   imageUrl: string; // may be a data URL or a placeholder (no real file)
@@ -77,7 +77,7 @@ function drawBrandTop(ctx: CanvasRenderingContext2D, W: number) {
   ctx.fillStyle = grad;
   ctx.font = '800 54px Georgia, serif';
   ctx.textAlign = 'left';
-  ctx.fillText('BASECAMP', 70, 108);
+  ctx.fillText('LAST30', 70, 108);
   ctx.font = '700 24px system-ui, sans-serif';
   ctx.fillStyle = '#f7b267';
   ctx.fillText('T R O P H Y   C A R D', 70, 146);

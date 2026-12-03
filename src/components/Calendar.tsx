@@ -65,7 +65,7 @@ export default function HuntingCalendar({ profile, onStateChange }: { profile: P
       <select className="state-select" value={state} onChange={e => pick(e.target.value)}>
         {US_STATES.map(s => <option key={s} value={s}>{STATE_NAMES[s] ?? s}</option>)}
       </select>
-      <p className="small">Saved on your profile — it'll still be {stateName} next time you open Basecamp, until you change it here.</p>
+      <p className="small">Saved on your profile — it'll still be {stateName} next time you open Last30, until you change it here.</p>
       <h3 style={{ marginTop: 18 }}>{stateName} — {years.first}–{years.last} seasons</h3>
       <p className="muted" style={{ marginTop: 0 }}>{data.agency}</p>
       {next && (

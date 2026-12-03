@@ -158,13 +158,13 @@ export function getDb(): Promise<Db> {
         try { await db.exec(schemaSql); }
         catch (e) { console.error('Schema exec failed (continuing to migrations):', e); }
       }
-      else console.error('Basecamp schema not found (neither bundled nor on disk) — tables will not be created.');
+      else console.error('Last30 schema not found (neither bundled nor on disk) — tables will not be created.');
     } else {
       const sqlitePath = process.env.SQLITE_PATH || (process.env.VERCEL ? '/tmp/basecamp.db' : join(ROOT, 'data', 'basecamp.db'));
-      console.log(`Basecamp DB: ${sqlitePath} (ROOT=${ROOT})`);
+      console.log(`Last30 DB: ${sqlitePath} (ROOT=${ROOT})`);
       db = new SqliteDb(sqlitePath);
       const schemaPath = join(ROOT, 'server', 'schema.sql');
-      console.log(`Basecamp schema: ${schemaPath} exists=${existsSync(schemaPath)}`);
+      console.log(`Last30 schema: ${schemaPath} exists=${existsSync(schemaPath)}`);
       if (existsSync(schemaPath)) {
         try { await db.exec(readFileSync(schemaPath, 'utf8')); }
         catch (e) { console.error('Schema exec failed (continuing to migrations):', e); }

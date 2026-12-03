@@ -1,8 +1,8 @@
-# Basecamp — standalone
+# Last30 — standalone
 
 All-in-one hunting app: shared camps, interactive map (Streets / Satellite / Topo / Dark / Grayscale, inside the app), pins and trails, stand check-in and reservations with best winds, Today's wind + Go hunt score, Hunt now strip, pinned camp notes, camp chat, trophy feed with harvest details and shareable trophy cards, Camp Crew, Profile with Friends / Licenses & Tags / Gear / Badges, Settings, Community groups + Leaderboard, Season Recap, and a state-based Hunting Calendar.
 
-This is real, runnable code — not a prompt. It is the same app, **rebuilt from the full Basecamp spec as a standalone Vite + React + TypeScript frontend with an Express + Node backend** (a workaround rebuild from the spec, not copied Muse source). Sign-in is built in from the start with Supabase Auth (free tier); without Supabase configured it runs in single-user local mode with an empty profile.
+This is real, runnable code — not a prompt. It is the same app, **rebuilt from the full Last30 spec as a standalone Vite + React + TypeScript frontend with an Express + Node backend** (a workaround rebuild from the spec, not copied Muse source). Sign-in is built in from the start with Supabase Auth (free tier); without Supabase configured it runs in single-user local mode with an empty profile.
 
 ## What is inside
 
@@ -82,7 +82,7 @@ The **Founder badge** is for people who join in the app's first year. It is cont
    ```bash
    git init
    git add .
-   git commit -m "Basecamp standalone"
+   git commit -m "Last30 standalone"
    git branch -M main
    git remote add origin https://github.com/YOUR_USERNAME/basecamp.git
    git push -u origin main
@@ -115,7 +115,7 @@ This hosted web app is the step before the Play Store. To turn it into an Androi
 
 ## How the pieces fit
 
-- **Frontend** (`src/`): React. Tabs are text-only, no icons: Hunts / Maps / Basecamp (middle medallion) / Community / Profile. The map is Leaflet with Esri World Imagery (satellite) and Esri World Topo tiles — no API key needed. Each camp remembers its own map view; the Default map view setting is the fallback. Refreshing stays in the current tab and reopens the same camp.
+- **Frontend** (`src/`): React. Tabs are text-only, no icons: Hunts / Maps / Last30 (middle medallion) / Community / Profile. The map is Leaflet with Esri World Imagery (satellite) and Esri World Topo tiles — no API key needed. Each camp remembers its own map view; the Default map view setting is the fallback. Refreshing stays in the current tab and reopens the same camp.
 - **Backend** (`server/`): Express. All camp data lives behind `/api/*`. Locally it uses SQLite (`data/basecamp.db`). When `DATABASE_URL` is set it uses Postgres (Supabase) instead.
 - **Weather** (`server/weather.ts`): Today's wind uses Open-Meteo first with a National Weather Service (`api.weather.gov`) fallback, cached 1 hour per camp, with a 12-second overall budget so a failed weather call returns quickly instead of hanging. If a fresh fetch fails and a cached snapshot exists, the last snapshot is served marked stale (`stale: true`) instead of erroring; only when there is no cached snapshot at all does the wind endpoint return 502. The Go hunt score is wind (3.5) + rut (3.5, from state-agency peak-breeding windows) + temperature (2) + moon (1, deliberately minor). Wind direction is shown as compass letters/words only — there are no wind arrows anywhere in the app.
 - **Badges** (`server/scoring.ts`): 25 badges computed live from real activity — no badges table. The Leaderboard is a server-computed multi-factor total from real trophy posts; the app never explains how points are tallied — only totals show.
@@ -127,10 +127,10 @@ This hosted web app is the step before the Play Store. To turn it into an Androi
 ## Troubleshooting
 
 - `npm run build` fails: make sure you are on Node 22+ (`node --version`). The server uses `node:sqlite`, which is built into Node 22 and newer.
-- App loads but shows "Could not load Basecamp": the API is not reachable. Locally, run `npm run dev` (starts both frontend and server). On Vercel, check that `DATABASE_URL` is set and the deployment logs show no error.
+- App loads but shows "Could not load Last30": the API is not reachable. Locally, run `npm run dev` (starts both frontend and server). On Vercel, check that `DATABASE_URL` is set and the deployment logs show no error.
 - Map tiles do not load: check your internet connection — tiles come from Esri / OpenStreetMap / CARTO over the network.
 - Weather shows "unavailable": the server could not reach Open-Meteo or the National Weather Service from where it is running. The wind card retries on demand (Refresh wind); the last good snapshot (up to 1 hour old) is used when it is fresh, and an older snapshot is shown marked stale when a fresh fetch fails.
-- Sign-in screen does not appear locally: that is expected — without Supabase env vars the app runs in local dev mode with an empty profile. On a deployment, set the **server** `SUPABASE_URL` / `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY` variables (no `VITE_*` variables are needed — the client fetches its config from the server at runtime). If the app shows "Could not reach the Basecamp server to check sign-in status", the browser could not reach `/api/auth/config` — check that the API is up.
+- Sign-in screen does not appear locally: that is expected — without Supabase env vars the app runs in local dev mode with an empty profile. On a deployment, set the **server** `SUPABASE_URL` / `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY` variables (no `VITE_*` variables are needed — the client fetches its config from the server at runtime). If the app shows "Could not reach the Last30 server to check sign-in status", the browser could not reach `/api/auth/config` — check that the API is up.
 - Save profile does nothing: check the Vercel Runtime Logs right after pressing Save. If you see "Token verification failed" or "requireAuth rejected", the server cannot verify the login token — check that `SUPABASE_SERVICE_ROLE_KEY` in Vercel is the **secret** key from Supabase Project Settings → API (starts with `sb_secret_`), not the publishable key. If there is no `profile` request at all in the browser's Network tab and no error on the page, the browser was stuck reading the login token before sending anything — fixed 2026-11-19 by reading the stored token directly (with a timeout on the fallback), and Save now shows "Save is taking too long" after 20s instead of hanging silently. If it still happens, sign out, close other tabs with the app open, and sign back in once to clear any stuck session.
 - Save "works" but the app flashes the home screen and returns to "Set up your hunter profile": Postgres lowercases unquoted column names, so reads returned keys like `firstname` while the app reads `firstName` — every read looked empty even though the save had worked. Fixed 2026-11-19: the Postgres layer now maps row keys back to the camelCase names in the schema. Your earlier saves were never lost — after redeploying this fix the app reads them back and lets you in.
 - "no such table: app_settings" (or any "no such table" error): the server is running on its temporary local database instead of Supabase, which means `DATABASE_URL` is not set for the deployment you are loading. In Vercel → Settings → Environment Variables, check `DATABASE_URL` is set and covers the environment you are loading (Production / Preview / Development — check all three if unsure), load the app from the project's main `*.vercel.app` address rather than a deployment-specific link, and redeploy after changing any variable.

@@ -1413,7 +1413,7 @@ if (existsSync(distDir)) {
   app.use(express.static(distDir));
   app.get('*', (_req, res) => { res.sendFile(join(distDir, 'index.html')); });
 } else {
-  app.get('/', (_req, res) => { res.send('Basecamp API is running. Build the client with `npm run build` and restart to serve the app.'); });
+  app.get('/', (_req, res) => { res.send('Last30 API is running. Build the client with `npm run build` and restart to serve the app.'); });
 }
 
 // Error handler

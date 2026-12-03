@@ -32,7 +32,7 @@ export async function seedFromFile(db: Db): Promise<void> {
   }
   if (!seed) {
     const path = seedPath();
-    if (!path) { console.error('Basecamp seed data not found (neither bundled nor on disk) — skipping seed.'); return; }
+    if (!path) { console.error('Last30 seed data not found (neither bundled nor on disk) — skipping seed.'); return; }
     seed = JSON.parse(readFileSync(path, 'utf8')) as any;
   }
   // With an empty seed (clean base app) there is no profile to insert —

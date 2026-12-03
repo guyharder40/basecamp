@@ -16,7 +16,7 @@ type Tab = 'hunts' | 'maps' | 'basecamp' | 'community' | 'profile';
 const TABS: { id: Tab; label: string }[] = [
   { id: 'hunts', label: 'Hunts' },
   { id: 'maps', label: 'Maps' },
-  { id: 'basecamp', label: 'Basecamp' },
+  { id: 'basecamp', label: 'Last30' },
   { id: 'community', label: 'Community' },
   { id: 'profile', label: 'Profile' },
 ];
@@ -27,7 +27,7 @@ function Hero() {
     <header className="hero" style={{ backgroundImage: `url(${HERO_DAWN})`, backgroundSize: 'cover', backgroundPosition: 'center 32%', backgroundRepeat: 'no-repeat' }}>
       <div className="hero-text">
         <div className="hero-eyebrow">All-in-one hunting HQ</div>
-        <h1>Basecamp</h1>
+        <h1>Last30</h1>
         <p>Build your camp together — map your pins and trails, then log hunts, check your maps, and keep gear ready.</p>
       </div>
     </header>
@@ -107,7 +107,7 @@ export default function App() {
       setProfile(p); setCamps(c); setFriends(f); setGear(g); setHunts(h); setSettings(s);
       setNeedsProfile(!!getAuthConfig()?.configured && !p.firstName.trim());
       setError('');
-    } catch (e) { setError(e instanceof Error ? e.message : 'Could not load Basecamp. Is the server running?'); }
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not load Last30. Is the server running?'); }
     finally { setLoading(false); }
   }, []);
   useEffect(() => { if (!authReady) return; if (signedIn) loadAll(); else setLoading(false); }, [signedIn, loadAll, authReady]);
@@ -235,26 +235,26 @@ export default function App() {
     <div className="app">
       {authUnreachable && (
         <div className="content">
-          <p className="err">Could not reach the Basecamp server to check sign-in status. If this deployment uses sign-in, it may be unavailable — check your connection and refresh. Showing the app without signing in for now.</p>
+          <p className="err">Could not reach the Last30 server to check sign-in status. If this deployment uses sign-in, it may be unavailable — check your connection and refresh. Showing the app without signing in for now.</p>
         </div>
       )}
       {!authReady && (
-        <div className="content"><p>Loading Basecamp…</p></div>
+        <div className="content"><p>Loading Last30…</p></div>
       )}
-      {!authReady && <div className="content"><p>Loading Basecamp…</p></div>}
+      {!authReady && <div className="content"><p>Loading Last30…</p></div>}
       {authReady && !signedIn && authConfiguredState && <AuthScreen onSignedIn={() => { setSignedIn(true); setLoading(true); loadAll(); }} />}
       {signedIn && needsProfile && profile && (
         <div className="content">
           <div className="card">
             <h2 style={{ marginTop: 0 }}>Set up your hunter profile</h2>
-            <p className="muted">This is your first sign-in — tell Basecamp who you are. Your name is pulled from here everywhere in the app.</p>
+            <p className="muted">This is your first sign-in — tell Last30 who you are. Your name is pulled from here everywhere in the app.</p>
             <label htmlFor="setup-first">First name</label>
             <input id="setup-first" value={setupFirst} onChange={e => setSetupFirst(e.target.value)} placeholder="First name" />
             <label htmlFor="setup-last">Last name</label>
             <input id="setup-last" value={setupLast} onChange={e => setSetupLast(e.target.value)} placeholder="Last name" />
             <label htmlFor="setup-username">Username</label>
             <input id="setup-username" value={setupUsername} onChange={e => setSetupUsername(e.target.value)} placeholder="e.g. ridge_hunter" />
-            <p className="small">Unique across Basecamp — other hunters find you by it. 3–20 characters: letters, numbers and underscores.</p>
+            <p className="small">Unique across Last30 — other hunters find you by it. 3–20 characters: letters, numbers and underscores.</p>
             <label htmlFor="setup-state">Hunting state</label>
             <select id="setup-state" value={setupState} onChange={e => setSetupState(e.target.value)}>
               {['AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'].map(s => <option key={s} value={s}>{s}</option>)}
@@ -276,7 +276,7 @@ export default function App() {
       )}
       {signedIn && !needsProfile && loading && (
         <div className="content">
-          <p>{slowLoading ? 'Still loading…' : 'Loading Basecamp…'}</p>
+          <p>{slowLoading ? 'Still loading…' : 'Loading Last30…'}</p>
           {slowLoading && <button className="btn" onClick={() => { setLoading(true); setSlowLoading(false); loadAll(); }}>Try again</button>}
         </div>
       )}
@@ -412,9 +412,9 @@ export default function App() {
       <nav className="bottomnav">
         {TABS.map(t => (
           t.id === 'basecamp' ? (
-            <button key={t.id} className={`medallion ${tab === t.id ? 'active' : ''}`} onClick={() => { setTab(t.id); setOpenCampId(null); }} aria-label="Basecamp">
-              <span className="medallion-word">BASE</span>
-              <span className="medallion-word">CAMP</span>
+            <button key={t.id} className={`medallion ${tab === t.id ? 'active' : ''}`} onClick={() => { setTab(t.id); setOpenCampId(null); }} aria-label="Last30">
+              <span className="medallion-word">LAST</span>
+              <span className="medallion-word">30</span>
             </button>
           ) : (
             <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => { setTab(t.id); if (t.id !== 'basecamp') setOpenCampId(null); }}>{t.label}</button>

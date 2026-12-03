@@ -1,5 +1,5 @@
 // Bad-language filter — server side. Shared rules for every text write.
-// Rebuilt from the live Basecamp spec: catches leetspeak, stretched,
+// Rebuilt from the live Last30 spec: catches leetspeak, stretched,
 // suffixed, asterisk-masked (including fused tokens like "sh*tty_boots"),
 // spaced and dotted variants. Never flags ordinary hunting words that merely
 // contain a bad string (bass, compass, woodcock, crappie).
@@ -168,7 +168,7 @@ export function profanityError(...texts: (string | undefined | null)[]): string 
   for (const t of texts) {
     if (!t) continue;
     const r = checkText(t);
-    if (r.flagged) return 'That wording is not allowed in Basecamp. Please reword it and try again.';
+    if (r.flagged) return 'That wording is not allowed in Last30. Please reword it and try again.';
   }
   return null;
 }

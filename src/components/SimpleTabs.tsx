@@ -149,7 +149,7 @@ export function MapsTab({ camps, onPinSheet, onTrailCreated }: {
     if (!camp) return;
     api.getCampDetail(camp.id).then(d => { setPins(d.pins); setTrails(d.trails); setSelectedPinId(null); }).catch(() => { setPins([]); setTrails([]); });
   }, [camp?.id]);
-  if (!camp) return <div className="content"><div className="card"><p>No camps yet. Create one on the Basecamp tab first.</p></div></div>;
+  if (!camp) return <div className="content"><div className="card"><p>No camps yet. Create one on the Last30 tab first.</p></div></div>;
   return (
     <div className="content" style={{ paddingBottom: 12 }}>
       <select value={camp.id} onChange={e => setCampId(Number(e.target.value))} style={{ height: 44, borderRadius: 999, marginBottom: 10, fontWeight: 600 }}>

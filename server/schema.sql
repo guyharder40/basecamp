@@ -1,5 +1,5 @@
--- Basecamp schema (SQLite). Run automatically on server start.
--- Rebuilt 2026-11-17 from the live Basecamp app. The old dead tables
+-- Last30 schema (SQLite). Run automatically on server start.
+-- Rebuilt 2026-11-17 from the live Last30 app. The old dead tables
 -- `spots` and `trips` are gone (the live app has no Spots or Trips tab).
 CREATE TABLE IF NOT EXISTS profile (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -93,7 +93,7 @@ export default function AuthScreen({ onSignedIn }: { onSignedIn: () => void }) {
   return (
     <div className="content">
       <div className="card" style={{ marginTop: 24 }}>
-        <h2 style={{ marginTop: 0 }}>Welcome to Basecamp</h2>
+        <h2 style={{ marginTop: 0 }}>Welcome to Last30</h2>
         <p className="muted">Sign in to see your camps, or create an account — your first sign-in sets up your hunter profile.</p>
         <div className="row-wrap" style={{ marginBottom: 8 }}>
           <button className={`chip ${mode === 'signin' ? 'on' : ''}`} onClick={() => setMode('signin')}>Sign in</button>
@@ -109,7 +109,7 @@ export default function AuthScreen({ onSignedIn }: { onSignedIn: () => void }) {
             <label htmlFor="auth-username">Username</label>
             <input id="auth-username" value={username} onChange={e => { setUsername(e.target.value); setUserNote(null); }} onBlur={() => { if (username.trim()) checkUsername(username); }} placeholder="e.g. ridge_hunter" autoComplete="username" />
             {userNote && <p className={userNote.ok ? 'okmsg' : 'err'}>{userNote.text}</p>}
-            <p className="small">Unique across Basecamp — other hunters find you by it.</p>
+            <p className="small">Unique across Last30 — other hunters find you by it.</p>
           </>
         )}
         <label htmlFor="auth-email">Email</label>

@@ -162,7 +162,7 @@ export default function ProfileTab({ profile, friends, gear, settings, onProfile
             <input value={lastName} onChange={e => setLastName(e.target.value)} />
             <label>Username</label>
             <input value={username} onChange={e => setUsername(e.target.value)} placeholder="e.g. ridge_hunter" />
-            <p className="small">Unique across Basecamp — other hunters find you by it. 3–20 characters: letters, numbers and underscores.</p>
+            <p className="small">Unique across Last30 — other hunters find you by it. 3–20 characters: letters, numbers and underscores.</p>
             <label>Status — shows under your name</label>
             <input value={status} onChange={e => setStatus(e.target.value)} placeholder="e.g. In the stand this weekend" />
             <label>About yourself</label>

@@ -35,7 +35,7 @@ async function fetchJson(url: string, headers: Record<string, string> = {}): Pro
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), OM_TIMEOUT_MS);
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': 'Basecamp (hunting app, +https://basecamp-xakz.vercel.app)', ...headers }, signal: ctrl.signal });
+    const res = await fetch(url, { headers: { 'User-Agent': 'Last30 (hunting app, +https://basecamp-xakz.vercel.app)', ...headers }, signal: ctrl.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } finally { clearTimeout(t); }

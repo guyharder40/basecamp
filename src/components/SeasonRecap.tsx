@@ -137,8 +137,8 @@ export default function SeasonRecapPanel({ profile }: { profile: Profile }) {
             <h2 style={{ marginTop: 0 }}>Season recap card</h2>
             <img src={cardUrl} alt="Season recap card preview" style={{ width: '100%', borderRadius: 10 }} />
             <div className="row" style={{ marginTop: 10 }}>
-              <button className="btn primary grow" onClick={() => downloadPng(cardUrl, `basecamp-recap-${recap?.season ?? 'season'}.png`)}>Download card</button>
-              <button className="btn grow" onClick={async () => { const ok = await sharePng(cardUrl, `basecamp-recap-${recap?.season ?? 'season'}.png`, 'Basecamp season recap'); if (!ok) setErr('Sharing is not available on this device — use Download card instead.'); }}>Share card</button>
+              <button className="btn primary grow" onClick={() => downloadPng(cardUrl, `last30-recap-${recap?.season ?? 'season'}.png`)}>Download card</button>
+              <button className="btn grow" onClick={async () => { const ok = await sharePng(cardUrl, `last30-recap-${recap?.season ?? 'season'}.png`, 'Last30 season recap'); if (!ok) setErr('Sharing is not available on this device — use Download card instead.'); }}>Share card</button>
               <button className="btn" onClick={() => setShowCard(false)}>Close</button>
             </div>
           </div>

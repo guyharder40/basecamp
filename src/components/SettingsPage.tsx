@@ -36,7 +36,7 @@ export default function SettingsPage({ profile, settings, onBack, onSettingsChan
         <button className="btn" onClick={onEditProfile}>Edit profile</button>
 
         <h3>Notifications</h3>
-        <p className="muted">Basecamp does not send push notifications yet — these are saved as your standing choices for when it does.</p>
+        <p className="muted">Last30 does not send push notifications yet — these are saved as your standing choices for when it does.</p>
         {([
           ['notifyCampChat', 'Camp chat'],
           ['notifyTrophyActivity', 'Trophy likes & comments'],
@@ -82,7 +82,7 @@ export default function SettingsPage({ profile, settings, onBack, onSettingsChan
         </select>
 
         <h3>About</h3>
-        <p className="muted">Basecamp is an all-in-one hunting app: shared camps with maps, pins and trails, stand check-in and reservations, camp chat and trophy sharing, a hunting calendar, and a community of hunters. Your data is stored on your own account and is never sold. Season dates in the Hunting Calendar are approximate — always verify with the state agency before you hunt.</p>
+        <p className="muted">Last30 is an all-in-one hunting app: shared camps with maps, pins and trails, stand check-in and reservations, camp chat and trophy sharing, a hunting calendar, and a community of hunters. Your data is stored on your own account and is never sold. Season dates in the Hunting Calendar are approximate — always verify with the state agency before you hunt.</p>
         <p className="small">State agencies: {US_STATES.length} states supported in the calendar.</p>
       </div>
     </div>

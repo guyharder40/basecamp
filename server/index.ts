@@ -7,7 +7,7 @@ const HOST = process.env.HOST ?? '0.0.0.0';
 async function main() {
   await getDb();
   app.listen(PORT, HOST, () => {
-    console.log(`Basecamp server running at http://${HOST}:${PORT}`);
+    console.log(`Last30 server running at http://${HOST}:${PORT}`);
     console.log(`Database: ${process.env.DATABASE_URL ? 'Postgres (DATABASE_URL)' : 'SQLite (local file)'}`);
   });
 }

@@ -87,4 +87,4 @@ function maskedMatch(masked: string, stem: string): boolean {
   }
   return false;
 }
-export const BAD_LANGUAGE_WARNING = 'That wording is not allowed in Basecamp. Please reword it.';
+export const BAD_LANGUAGE_WARNING = 'That wording is not allowed in Last30. Please reword it.';
