@@ -563,18 +563,18 @@ app.post('/api/camps/:id/checkins', wrap(async (req, res, db) => {
   if (!pinId) return bad(res, 400, 'Stand is required.');
   if (profanityFail(res, req.body?.notes)) return;
   const userName = await myDisplayName(db, req);
-  const occupied = await db.get('SELECT * FROM checkins WHERE campId = ? AND pinId = ? AND isActive = 1', [req.params.id, pinId]);
+  const occupied = await db.get('SELECT * FROM checkins WHERE campId = ? AND pinId = ? AND isActive = TRUE', [req.params.id, pinId]);
   if (occupied && (occupied as any).userId !== user.id && (occupied as any).userName !== userName) return bad(res, 409, 'That stand is already occupied.');
   if (occupied) return res.json(mapCheckin(occupied, await pinLabelFor(db, Number(req.params.id), pinId)));
-  await db.run('UPDATE checkins SET isActive = 0, checkedOutAt = ? WHERE campId = ? AND userId = ? AND isActive = 1', [nowIso(), req.params.id, user.id]);
-  await db.run('UPDATE checkins SET isActive = 0, checkedOutAt = ? WHERE campId = ? AND userName = ? AND isActive = 1', [nowIso(), req.params.id, userName]);
-  const r = await db.run('INSERT INTO checkins (campId, pinId, userName, userId, notes, checkedInAt, checkedOutAt, isActive) VALUES (?, ?, ?, ?, ?, ?, NULL, 1)',
+  await db.run('UPDATE checkins SET isActive = FALSE, checkedOutAt = ? WHERE campId = ? AND userId = ? AND isActive = TRUE', [nowIso(), req.params.id, user.id]);
+  await db.run('UPDATE checkins SET isActive = FALSE, checkedOutAt = ? WHERE campId = ? AND userName = ? AND isActive = TRUE', [nowIso(), req.params.id, userName]);
+  const r = await db.run('INSERT INTO checkins (campId, pinId, userName, userId, notes, checkedInAt, checkedOutAt, isActive) VALUES (?, ?, ?, ?, ?, ?, NULL, TRUE)',
     [req.params.id, pinId, userName, user.id, limitText(req.body?.notes ?? '', FIELD_LIMITS.textShort), nowIso()]);
   const row = await db.get('SELECT * FROM checkins WHERE id = ?', [r.lastInsertRowid]);
   res.json(mapCheckin(row, await pinLabelFor(db, Number(req.params.id), pinId)));
 }));
 app.post('/api/camps/:id/checkins/:checkinId/checkout', wrap(async (req, res, db) => {
-  await db.run('UPDATE checkins SET isActive = 0, checkedOutAt = ? WHERE id = ? AND campId = ?', [nowIso(), req.params.checkinId, req.params.id]);
+  await db.run('UPDATE checkins SET isActive = FALSE, checkedOutAt = ? WHERE id = ? AND campId = ?', [nowIso(), req.params.checkinId, req.params.id]);
   res.json({ ok: true });
 }));
 
@@ -850,7 +850,7 @@ app.post('/api/licenses/tags/:tagId/fill', wrap(async (req, res, db) => {
   if (!tag) return bad(res, 404, 'Tag not found.');
   const lic = await db.get('SELECT * FROM licenses WHERE id = ?', [tag.licenseId]);
   if (!lic || !ownsPrivate((lic as any).ownerUserId, user.id)) return bad(res, 404, 'Tag not found.');
-  await db.run('UPDATE license_tags SET filled = 1, filledDate = ? WHERE id = ?', [new Date().toISOString().slice(0, 10), req.params.tagId]);
+  await db.run('UPDATE license_tags SET filled = TRUE, filledDate = ? WHERE id = ?', [new Date().toISOString().slice(0, 10), req.params.tagId]);
   const row = await db.get('SELECT * FROM license_tags WHERE id = ?', [req.params.tagId]);
   res.json(mapTag(row));
 }));
